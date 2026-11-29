@@ -14,17 +14,8 @@ def length_conversion():
     print("You selected Length Unit Converter")
     print("Available conversions:-")
 
-    for a, b in conversions.items():
-        print(f"{a}. {b}")
-
-    while True:
-        selection = input("Enter the number: ").strip()
-
-        if selection not in conversions:
-            print("Invalid Input! Select from the available conversions")
-            continue
-        else:
-            print(f"You select: {conversions[selection]}")
+    display_conversion_menu(conversions)
+    conversions_selection(conversions)
 
 
 def mass_conversion():
@@ -39,20 +30,10 @@ def mass_conversion():
         "7": "Tonnes(t)  ->  Kilograms(kg)"
     }
 
-    print("You select Mass/Weight Unit Converter")
-    print("Available conversions:-")
+    print("You selected Mass/Weight Unit Converter")
 
-    for a, b in conversions.items():
-        print(f"{a}. {b}")
-
-    while True:
-        selection = input("Enter the number: ").strip()
-
-        if selection not in conversions:
-            print("Invalid Input! Select from the available conversions")
-            continue
-        else:
-            print(f"You select: {conversions[selection]}")
+    display_conversion_menu(conversions)
+    conversions_selection(conversions)
 
 
 def temperature_conversion():
@@ -66,20 +47,10 @@ def temperature_conversion():
         "6": "Kelvin(K)  ->  Fahrenheit(°F)"
     }
 
-    print("You select Temperature Unit Converter")
-    print("Available conversions:-")
+    print("You selected Temperature Unit Converter")
 
-    for a, b in conversions.items():
-        print(f"{a}. {b}")
-
-    while True:
-        selection = input("Enter the number: ").strip()
-
-        if selection not in conversions:
-            print("Invalid Input! Select from the available conversions")
-            continue
-        else:
-            print(f"You select: {conversions[selection]}")
+    display_conversion_menu(conversions)
+    conversions_selection(conversions)
 
 
 def time_conversion():
@@ -94,20 +65,10 @@ def time_conversion():
         "7": "Weeks  ->  Days"
     }
 
-    print("You select Time Unit Converter")
-    print("Available conversions:-")
+    print("You selected Time Unit Converter")
 
-    for a, b in conversions.items():
-        print(f"{a}. {b}")
-
-    while True:
-        selection = input("Enter the number: ").strip()
-
-        if selection not in conversions:
-            print("Invalid Input! Select from the available conversions")
-            continue
-        else:
-            print(f"You select: {conversions[selection]}")
+    display_conversion_menu(conversions)
+    conversions_selection(conversions)
 
 
 def speed_conversion():
@@ -119,20 +80,10 @@ def speed_conversion():
         "4": "km/h  ->  mph"
     }
 
-    print("You select Speed Unit Converter")
-    print("Available conversions:-")
+    print("You selected Speed Unit Converter")
 
-    for a, b in conversions.items():
-        print(f"{a}. {b}")
-
-    while True:
-        selection = input("Enter the number: ").strip()
-
-        if selection not in conversions:
-            print("Invalid Input! Select from the available conversions")
-            continue
-        else:
-            print(f"You select: {conversions[selection]}")
+    display_conversion_menu(conversions)
+    conversions_selection(conversions)
 
 
 def data_storage_conversion():
@@ -148,11 +99,20 @@ def data_storage_conversion():
         "8": "Terabytes(TB)  ->  Gigabytes(GB)"
     }
 
-    print("You select Data Storage Unit Converter")
-    print("Available conversions:-")
+    print("You selected Data Storage Unit Converter")
 
+    display_conversion_menu(conversions)
+    conversions_selection(conversions)
+
+
+def display_conversion_menu(conversions):
+
+    print("Available conversions:-")
     for a, b in conversions.items():
         print(f"{a}. {b}")
+
+
+def conversions_selection(conversions):
 
     while True:
         selection = input("Enter the number: ").strip()
@@ -165,7 +125,7 @@ def data_storage_conversion():
 
 
 def unit_selection():
-    print("Category of Unit Conversions")
+    print("Available Unit Conversions\n")
 
     print("Category 1: Length\n"
           "Category 2: Mass/Weight\n"
@@ -214,7 +174,7 @@ def display_result():
 
 
 def main():
-    pass
+    unit_selection()
 
 
 if __name__ == "__main__":
