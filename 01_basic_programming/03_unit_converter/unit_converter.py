@@ -17,7 +17,14 @@ def length_conversion():
     for a, b in conversions.items():
         print(f"{a}. {b}")
 
-    selection = input("Enter the number: ")
+    while True:
+        selection = input("Enter the number: ").strip()
+
+        if selection not in conversions:
+            print("Invalid Input! Select from the available conversions")
+            continue
+        else:
+            print(f"You select: {conversions[selection]}")
 
 
 def mass_conversion():
@@ -38,7 +45,14 @@ def mass_conversion():
     for a, b in conversions.items():
         print(f"{a}. {b}")
 
-    selection = input("Enter the number: ")
+    while True:
+        selection = input("Enter the number: ").strip()
+
+        if selection not in conversions:
+            print("Invalid Input! Select from the available conversions")
+            continue
+        else:
+            print(f"You select: {conversions[selection]}")
 
 
 def temperature_conversion():
@@ -58,7 +72,14 @@ def temperature_conversion():
     for a, b in conversions.items():
         print(f"{a}. {b}")
 
-    selection = input("Enter the number: ")
+    while True:
+        selection = input("Enter the number: ").strip()
+
+        if selection not in conversions:
+            print("Invalid Input! Select from the available conversions")
+            continue
+        else:
+            print(f"You select: {conversions[selection]}")
 
 
 def time_conversion():
@@ -79,7 +100,14 @@ def time_conversion():
     for a, b in conversions.items():
         print(f"{a}. {b}")
 
-    selection = input("Enter the number: ")
+    while True:
+        selection = input("Enter the number: ").strip()
+
+        if selection not in conversions:
+            print("Invalid Input! Select from the available conversions")
+            continue
+        else:
+            print(f"You select: {conversions[selection]}")
 
 
 def speed_conversion():
@@ -97,7 +125,14 @@ def speed_conversion():
     for a, b in conversions.items():
         print(f"{a}. {b}")
 
-    selection = input("Enter the number: ")
+    while True:
+        selection = input("Enter the number: ").strip()
+
+        if selection not in conversions:
+            print("Invalid Input! Select from the available conversions")
+            continue
+        else:
+            print(f"You select: {conversions[selection]}")
 
 
 def data_storage_conversion():
@@ -119,7 +154,14 @@ def data_storage_conversion():
     for a, b in conversions.items():
         print(f"{a}. {b}")
 
-    selection = input("Enter the number: ")
+    while True:
+        selection = input("Enter the number: ").strip()
+
+        if selection not in conversions:
+            print("Invalid Input! Select from the available conversions")
+            continue
+        else:
+            print(f"You select: {conversions[selection]}")
 
 
 def unit_selection():
