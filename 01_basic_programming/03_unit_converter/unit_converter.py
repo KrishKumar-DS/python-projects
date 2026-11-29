@@ -1,98 +1,120 @@
-def length():
-    print("You select Length Unit Converter")
+def length_conversion():
+
+    conversions = {
+        "1": "Kilometres(km)  ->  Metres(m)",
+        "2": "Metres(m)  ->  Kilometres(km)",
+        "3": "Metres(m)  ->  Centimetres(cm)",
+        "4": "Centimetres(cm)  ->  Metres(m)",
+        "5": "Millimetres(mm)  ->  Centimetres(cm)",
+        "6": "Miles(mi)  ->  Kilometres(km)",
+        "7": "Feet(ft)  ->  Metres(m)",
+        "8": "Inches( in )  ->  Centimetres (cm)"
+    }
+
+    print("You selected Length Unit Converter")
     print("Available conversions:-")
-    print(
-        "1. Kilometres(km)  ->  Metres(m)\n"
-        "2. Metres(m)  ->  Kilometres(km)\n"
-        "3. Metres(m)  ->  Centimetres(cm)\n"
-        "4. Centimetres(cm)  ->  Metres(m)\n"
-        "5. Millimetres(mm)  ->  Centimetres(cm)\n"
-        "6. Miles(mi)  ->  Kilometres(km)\n"
-        "7. Feet(ft)  ->  Metres(m)\n"
-        "8. Inches( in )  ->  Centimetres (cm)\n"
-    )
+
+    for a, b in conversions.items():
+        print(f"{a}. {b}")
 
     selection = input("Enter the number: ")
 
 
-def mass():
+def mass_conversion():
+
+    conversions = {
+        "1": "Kilograms(kg)  ->  Grams(g)",
+        "2": "Grams(g)  ->  Kilograms(kg)",
+        "3": "Milligrams(mg)  ->  Grams(g)",
+        "4": "Grams(g)  ->  Milligrams(mg)",
+        "5": "Pounds(lb)  ->  Kilograms(kg)",
+        "6": "Ounces(oz)  ->  Grams(g)",
+        "7": "Tonnes(t)  ->  Kilograms(kg)"
+    }
 
     print("You select Mass/Weight Unit Converter")
     print("Available conversions:-")
-    print(
-        "1. Kilograms(kg)  ->  Grams(g)\n"
-        "2. Grams(g)  ->  Kilograms(kg)\n"
-        "3. Milligrams(mg)  ->  Grams(g)\n"
-        "4. Grams(g)  ->  Milligrams(mg)\n"
-        "5. Pounds(lb)  ->  Kilograms(kg)\n"
-        "6. Ounces(oz)  ->  Grams(g)\n"
-        "7. Tonnes(t)  ->  Kilograms(kg)\n"
-    )
+
+    for a, b in conversions.items():
+        print(f"{a}. {b}")
 
     selection = input("Enter the number: ")
 
 
-def temperature():
+def temperature_conversion():
+
+    conversions = {
+        "1": "Celsius(°C)  ->  Fahrenheit(°F)",
+        "2": "Fahrenheit(°F)  ->  Celsius(°C)",
+        "3": "Celsius(°C)  ->  Kelvin(K)",
+        "4": "Kelvin(K)  ->  Celsius(°C)",
+        "5": "Fahrenheit(°F)  ->  Kelvin(K)",
+        "6": "Kelvin(K)  ->  Fahrenheit(°F)"
+    }
 
     print("You select Temperature Unit Converter")
     print("Available conversions:-")
-    print(
-        "1. Celsius(°C)  ->  Fahrenheit(°F)\n"
-        "2. Fahrenheit(°F)  ->  Celsius(°C)\n"
-        "3. Celsius(°C)  ->  Kelvin(K)\n"
-        "4. Kelvin(K)  ->  Celsius(°C)\n"
-        "5. Fahrenheit(°F)  ->  Kelvin(K)\n"
-        "6. Kelvin(K)  ->  Fahrenheit(°F)\n"
-    )
+
+    for a, b in conversions.items():
+        print(f"{a}. {b}")
 
     selection = input("Enter the number: ")
 
 
-def time():
+def time_conversion():
+
+    conversions = {
+        "1": "Seconds  ->  Minutes",
+        "2": "Minutes  ->  Hours",
+        "3": "Hours  ->  Minutes",
+        "4": "Hours  ->  Days",
+        "5": "Days  ->  Hours",
+        "6": "Days  ->  Weeks",
+        "7": "Weeks  ->  Days"
+    }
 
     print("You select Time Unit Converter")
     print("Available conversions:-")
-    print(
-        "1. Seconds  ->  Minutes\n"
-        "2. Minutes  ->  Hours\n"
-        "3. Hours  ->  Minutes\n"
-        "4. Hours  ->  Days\n"
-        "5. Days  ->  Hours\n"
-        "6. Days  ->  Weeks\n"
-        "7. Weeks  ->  Days\n"
-    )
 
     selection = input("Enter the number: ")
 
 
-def speed():
+def speed_conversion():
+
+    conversions = {
+        "1": "km/h  ->  m/s",
+        "2": "m/s  ->  km/h",
+        "3": "mph  ->  km/h",
+        "4": "km/h  ->  mph"
+    }
 
     print("You select Speed Unit Converter")
     print("Available conversions:-")
-    print(
-        "1. km/h  ->  m/s\n"
-        "2. m/s  ->  km/h\n"
-        "3. mph  ->  km/h\n"
-        "4. km/h  ->  mph\n"
-    )
+
+    for a, b in conversions.items():
+        print(f"{a}. {b}")
 
     selection = input("Enter the number: ")
 
 
-def data_storage():
+def data_storage_conversion():
+
+    conversions = {
+        "1": "Bytes(B)  ->  Kilobytes(KB)",
+        "2": "Kilobytes(KB)  ->  Bytes(B)",
+        "3": "Kilobytes(KB)  ->  Megabytes(MB)",
+        "4": "Megabytes(MB)  ->  Kilobytes(KB)",
+        "5": "Megabytes(MB)  ->  Gigabytes(GB)",
+        "6": "Gigabytes(GB)  ->  Megabytes(MB)",
+        "7": "Gigabytes(GB)  ->  Terabytes(TB)",
+        "8": "Terabytes(TB)  ->  Gigabytes(GB)"
+    }
 
     print("You select Data Storage Unit Converter")
     print("Available conversions:-")
-    print(
-        "1. Bytes(B)  ->  Kilobytes(KB)\n"
-        "2. Kilobytes(KB)  ->  Bytes(B)\n"
-        "3. Kilobytes(KB)  ->  Megabytes(MB)\n"
-        "4. Megabytes(MB)  ->  Kilobytes(KB)\n"
-        "5. Megabytes(MB)  ->  Gigabytes(GB)\n"
-        "6. Gigabytes(GB)  ->  Megabytes(MB)\n"
-        "7. Gigabytes(GB)  ->  Terabytes(TB)\n"
-        "8. Terabytes(TB)  ->  Gigabytes(GB)\n"
-    )
+
+    for a, b in conversions.items():
+        print(f"{a}. {b}")
 
     selection = input("Enter the number: ")
 
@@ -115,19 +137,30 @@ def unit_selection():
             break
 
         elif category == "1":
-            length()
+            length_conversion()
         elif category == "2":
-            mass()
+            mass_conversion()
         elif category == "3":
-            temperature()
+            temperature_conversion()
         elif category == "4":
-            time()
+            time_conversion()
         elif category == "5":
-            speed()
+            speed_conversion()
         elif category == "6":
-            data_storage()
+            data_storage_conversion()
         else:
             print("Invalid Input! Try Again, Enter the number of category.")
+            continue
+
+
+def get_input():
+
+    while True:
+        unit = input("Enter the unit: ").strip()
+        if unit.isdigit():
+            return unit
+        else:
+            print("Invalid Input! try Again")
             continue
 
 
@@ -137,3 +170,7 @@ def display_result():
 
 def main():
     pass
+
+
+if __name__ == "__main__":
+    main()
