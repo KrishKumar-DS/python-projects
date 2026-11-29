@@ -76,6 +76,9 @@ def time_conversion():
     print("You select Time Unit Converter")
     print("Available conversions:-")
 
+    for a, b in conversions.items():
+        print(f"{a}. {b}")
+
     selection = input("Enter the number: ")
 
 
