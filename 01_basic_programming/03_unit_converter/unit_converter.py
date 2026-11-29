@@ -1,14 +1,38 @@
 def length_conversion():
 
     conversions = {
-        "1": "Kilometres(km)  ->  Metres(m)",
-        "2": "Metres(m)  ->  Kilometres(km)",
-        "3": "Metres(m)  ->  Centimetres(cm)",
-        "4": "Centimetres(cm)  ->  Metres(m)",
-        "5": "Millimetres(mm)  ->  Centimetres(cm)",
-        "6": "Miles(mi)  ->  Kilometres(km)",
-        "7": "Feet(ft)  ->  Metres(m)",
-        "8": "Inches( in )  ->  Centimetres (cm)"
+        "1": {"name": "Kilometres to Metres",
+              "from": "km",
+              "to": "m",
+              "factor": 1000},
+        "2": {"name": "Metres to Kilometres",
+              "from": "m",
+              "to": "km",
+              "factor": 0.001},
+        "3": {"name": "Metres to Centimetres",
+              "from": "m",
+              "to": "cm",
+              "factor": 100},
+        "4": {"name": "Centimetres to Metres",
+              "from": "cm",
+              "to": "m",
+              "factor": 0.01},
+        "5": {"name": "Millimetres to Centimetres",
+              "from": "mm",
+              "to": "cm",
+              "factor": 0.1},
+        "6": {"name": "Miles to Kilometres",
+              "from": "mi",
+              "to": "km",
+              "factor": 1.609344},
+        "7": {"name": "Feet to Metres",
+              "from": "ft",
+              "to": "m",
+              "factor": 0.3048},
+        "8": {"name": "Inches to Centimetres",
+              "from": "in",
+              "to": "cm",
+              "factor": 2.54}
     }
 
     print("You selected Length Unit Converter")
@@ -21,13 +45,34 @@ def length_conversion():
 def mass_conversion():
 
     conversions = {
-        "1": "Kilograms(kg)  ->  Grams(g)",
-        "2": "Grams(g)  ->  Kilograms(kg)",
-        "3": "Milligrams(mg)  ->  Grams(g)",
-        "4": "Grams(g)  ->  Milligrams(mg)",
-        "5": "Pounds(lb)  ->  Kilograms(kg)",
-        "6": "Ounces(oz)  ->  Grams(g)",
-        "7": "Tonnes(t)  ->  Kilograms(kg)"
+        "1": {"name": "Kilograms to Grams",
+              "from": "kg",
+              "to": "gm",
+              "factor": 1000},
+        "2": {"name": "Grams to Kilograms",
+              "from": "gm",
+              "to": "kg",
+              "factor": 0.001},
+        "3": {"name": "Milligrams to Grams",
+              "from": "mg",
+              "to": "gm",
+              "factor": 0.001},
+        "4": {"name": "Grams to Milligrams",
+              "from": "gm",
+              "to": "mg",
+              "factor": 1000},
+        "5": {"name": "Pounds to Kilograms",
+              "from": "lb",
+              "to": "kg",
+              "factor": 0.45359237},
+        "6": {"name": "Ounces to Grams",
+              "from": "oz",
+              "to": "gm",
+              "factor": 28.349523125},
+        "7": {"name": "Tonnes to Kilograms",
+              "from": "t",
+              "to": "kg",
+              "factor": 1000}
     }
 
     print("You selected Mass/Weight Unit Converter")
@@ -39,12 +84,30 @@ def mass_conversion():
 def temperature_conversion():
 
     conversions = {
-        "1": "Celsius(°C)  ->  Fahrenheit(°F)",
-        "2": "Fahrenheit(°F)  ->  Celsius(°C)",
-        "3": "Celsius(°C)  ->  Kelvin(K)",
-        "4": "Kelvin(K)  ->  Celsius(°C)",
-        "5": "Fahrenheit(°F)  ->  Kelvin(K)",
-        "6": "Kelvin(K)  ->  Fahrenheit(°F)"
+        "1": {"name": "Celsius to Fahrenheit",
+              "from": "°C",
+              "to": "°F",
+              "factor": None},
+        "2": {"name": "Fahrenheit to Celsius",
+              "from": "°F",
+              "to": "°C",
+              "factor": None},
+        "3": {"name": "Celsius to Kelvin",
+              "from": "°C",
+              "to": "K",
+              "factor": None},
+        "4": {"name": "Kelvin to Celsius",
+              "from": "K",
+              "to": "°C",
+              "factor": None},
+        "5": {"name": "Fahrenheit to Kelvin",
+              "from": "°F",
+              "to": "K",
+              "factor": None},
+        "6": {"name": "Kelvin to Fahrenheit",
+              "from": "K",
+              "to": "°F",
+              "factor": None}
     }
 
     print("You selected Temperature Unit Converter")
@@ -56,13 +119,33 @@ def temperature_conversion():
 def time_conversion():
 
     conversions = {
-        "1": "Seconds  ->  Minutes",
-        "2": "Minutes  ->  Hours",
-        "3": "Hours  ->  Minutes",
-        "4": "Hours  ->  Days",
-        "5": "Days  ->  Hours",
-        "6": "Days  ->  Weeks",
-        "7": "Weeks  ->  Days"
+        "1": {"name": "Seconds to Minutes",
+              "from": "s",
+              "to": "min",
+              "factor": 1/60},
+        "2": {"name": "Minutes to Hours",
+              "from": "min",
+              "to": "h",
+              "factor": 1/60},
+        "3": {"name": "Hours to Minutes",
+              "from": "h",
+              "to": "min",
+              "factor": 60},
+        "4": {"name": "Hours to Days",
+              "from": "h",
+              "to": "d",
+              "factor": 1/24},
+        "5": {"name": "Days to Hours",
+              "from": "d",
+              "to": "h",
+              "factor": 24},
+        "6": {"name": "Days to Weeks",
+              "from": "d",
+              "to": "week", "factor": 1/7},
+        "7": {"name": "Weeks to Days",
+              "from": "week",
+              "to": "d",
+              "factor": 7}
     }
 
     print("You selected Time Unit Converter")
@@ -74,10 +157,22 @@ def time_conversion():
 def speed_conversion():
 
     conversions = {
-        "1": "km/h  ->  m/s",
-        "2": "m/s  ->  km/h",
-        "3": "mph  ->  km/h",
-        "4": "km/h  ->  mph"
+        "1": {"name": "Kilometres per Hour to Metres per Second",
+              "from": "km/h",
+              "to": "m/s",
+              "factor": 1/3.6},
+        "2": {"name": "Metres per Second to Kilometres per Hour",
+              "from": "m/s",
+              "to": "km/h",
+              "factor": 3.6},
+        "3": {"name": "Miles per Hour to Kilometres per Hour",
+              "from": "mph",
+              "to": "km/h",
+              "factor": 1.609344},
+        "4": {"name": "Kilometres per Hour to Miles per Hour",
+              "from": "km/h",
+              "to": "mph",
+              "factor": 1/1.609344}
     }
 
     print("You selected Speed Unit Converter")
@@ -89,14 +184,38 @@ def speed_conversion():
 def data_storage_conversion():
 
     conversions = {
-        "1": "Bytes(B)  ->  Kilobytes(KB)",
-        "2": "Kilobytes(KB)  ->  Bytes(B)",
-        "3": "Kilobytes(KB)  ->  Megabytes(MB)",
-        "4": "Megabytes(MB)  ->  Kilobytes(KB)",
-        "5": "Megabytes(MB)  ->  Gigabytes(GB)",
-        "6": "Gigabytes(GB)  ->  Megabytes(MB)",
-        "7": "Gigabytes(GB)  ->  Terabytes(TB)",
-        "8": "Terabytes(TB)  ->  Gigabytes(GB)"
+        "1": {"name": "Bytes to Kilobytes",
+              "from": "B",
+              "to": "KB",
+              "factor": 0.001},
+        "2": {"name": "Kilobytes to Bytes",
+              "from": "KB",
+              "to": "B",
+              "factor": 1000},
+        "3": {"name": "Kilobytes to Megabytes",
+              "from": "KB",
+              "to": "MB",
+              "factor": 0.001},
+        "4": {"name": "Megabytes to Kilobytes",
+              "from": "MB",
+              "to": "KB",
+              "factor": 1000},
+        "5": {"name": "Megabytes to Gigabytes",
+              "from": "MB",
+              "to": "GB",
+              "factor": 0.001},
+        "6": {"name": "Gigabytes to Megabytes",
+              "from": "GB",
+              "to": "MB",
+              "factor": 1000},
+        "7": {"name": "Gigabytes to Terabytes",
+              "from": "GB",
+              "to": "TB",
+              "factor": 0.001},
+        "8": {"name": "Terabytes to Gigabytes",
+              "from": "TB",
+              "to": "GB",
+              "factor": 1000}
     }
 
     print("You selected Data Storage Unit Converter")
@@ -109,7 +228,7 @@ def display_conversion_menu(conversions):
 
     print("Available conversions:-")
     for a, b in conversions.items():
-        print(f"{a}. {b}")
+        print(f"{a}. {b['name']}")
 
 
 def conversions_selection(conversions):
@@ -121,7 +240,7 @@ def conversions_selection(conversions):
             print("Invalid Input! Select from the available conversions")
             continue
         else:
-            print(f"You select: {conversions[selection]}")
+            print(f"You select: {conversions[selection]['name']}")
 
 
 def unit_selection():
