@@ -246,12 +246,13 @@ def conversions_selection(conversions):
 def unit_selection():
     print("Available Unit Conversions\n")
 
-    print("Category 1: Length\n"
-          "Category 2: Mass/Weight\n"
-          "Category 3: Temperature\n"
-          "Category 4: Time\n"
-          "Category 5: Speed\n"
-          "Category 6: Data Storage\n")
+    print("Category:\n"
+          "1: Length\n"
+          "2: Mass/Weight\n"
+          "3: Temperature\n"
+          "4: Time\n"
+          "5: Speed\n"
+          "6: Data Storage\n")
 
     while True:
         category = input("Enter the Category you want to select: ").strip()
