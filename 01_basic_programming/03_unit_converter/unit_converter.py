@@ -277,15 +277,14 @@ def unit_selection():
             continue
 
 
-def get_input():
+def get_input(prompt="Enter the value: "):
 
     while True:
-        unit = input("Enter the unit: ").strip()
-        if unit.isdigit():
-            return unit
-        else:
-            print("Invalid Input! try Again")
-            continue
+        unit = input(prompt).strip()
+        try:
+            return float(unit)
+        except ValueError:
+            print("Invalid Input! Enter a number.")
 
 
 def display_result():
