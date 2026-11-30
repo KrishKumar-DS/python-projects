@@ -246,7 +246,7 @@ def conversions_selection(conversions):
 def unit_selection():
     print("Available Unit Conversions\n")
 
-    print("Category:\n"
+    print("Categories:\n"
           "1: Length\n"
           "2: Mass/Weight\n"
           "3: Temperature\n"
