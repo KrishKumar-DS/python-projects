@@ -1,3 +1,39 @@
+def unit_selection():
+    print("Available Unit Conversions\n")
+
+    print("Categories:\n"
+          "1: Length\n"
+          "2: Mass/Weight\n"
+          "3: Temperature\n"
+          "4: Time\n"
+          "5: Speed\n"
+          "6: Data Storage\n"
+          "7: Exit\n")
+
+    while True:
+        category = input("Enter the Category you want to select: ").strip()
+
+        if category == "7":
+            print("Exiting...")
+            break
+
+        elif category == "1":
+            length_conversion()
+        elif category == "2":
+            mass_conversion()
+        elif category == "3":
+            temperature_conversion()
+        elif category == "4":
+            time_conversion()
+        elif category == "5":
+            speed_conversion()
+        elif category == "6":
+            data_storage_conversion()
+        else:
+            print("Invalid Input! Try Again, Enter the number of category.")
+            continue
+
+
 def length_conversion():
 
     conversions = {
@@ -36,10 +72,9 @@ def length_conversion():
     }
 
     print("You selected Length Unit Converter")
-    print("Available conversions:-")
 
     display_conversion_menu(conversions)
-    conversions_selection(conversions)
+    display_result(conversions)
 
 
 def mass_conversion():
@@ -78,7 +113,7 @@ def mass_conversion():
     print("You selected Mass/Weight Unit Converter")
 
     display_conversion_menu(conversions)
-    conversions_selection(conversions)
+    display_result(conversions)
 
 
 def temperature_conversion():
@@ -113,7 +148,7 @@ def temperature_conversion():
     print("You selected Temperature Unit Converter")
 
     display_conversion_menu(conversions)
-    conversions_selection(conversions)
+    # TODO: NEEDS OFFSET FORMULAS
 
 
 def time_conversion():
@@ -151,7 +186,7 @@ def time_conversion():
     print("You selected Time Unit Converter")
 
     display_conversion_menu(conversions)
-    conversions_selection(conversions)
+    display_result(conversions)
 
 
 def speed_conversion():
@@ -178,7 +213,7 @@ def speed_conversion():
     print("You selected Speed Unit Converter")
 
     display_conversion_menu(conversions)
-    conversions_selection(conversions)
+    display_result(conversions)
 
 
 def data_storage_conversion():
@@ -221,7 +256,7 @@ def data_storage_conversion():
     print("You selected Data Storage Unit Converter")
 
     display_conversion_menu(conversions)
-    conversions_selection(conversions)
+    display_result(conversions)
 
 
 def display_conversion_menu(conversions):
@@ -234,48 +269,18 @@ def display_conversion_menu(conversions):
 def conversions_selection(conversions):
 
     while True:
-        selection = input("Enter the number: ").strip()
+        selection = input("Enter the unit: ").strip()
 
-        if selection not in conversions:
-            print("Invalid Input! Select from the available conversions")
-            continue
-        else:
+        if selection in conversions:
             print(f"You select: {conversions[selection]['name']}")
+            return selection
+        print("Invalid Input! Select from the available conversions")
 
 
-def unit_selection():
-    print("Available Unit Conversions\n")
-
-    print("Categories:\n"
-          "1: Length\n"
-          "2: Mass/Weight\n"
-          "3: Temperature\n"
-          "4: Time\n"
-          "5: Speed\n"
-          "6: Data Storage\n")
-
-    while True:
-        category = input("Enter the Category you want to select: ").strip()
-
-        if category.lower() == "exit":
-            print("Exiting...")
-            break
-
-        elif category == "1":
-            length_conversion()
-        elif category == "2":
-            mass_conversion()
-        elif category == "3":
-            temperature_conversion()
-        elif category == "4":
-            time_conversion()
-        elif category == "5":
-            speed_conversion()
-        elif category == "6":
-            data_storage_conversion()
-        else:
-            print("Invalid Input! Try Again, Enter the number of category.")
-            continue
+def perform_conversion(conversions):
+    selected_conversion = conversions_selection(conversions)
+    value = get_input()
+    return value * conversions[selected_conversion]['factor']
 
 
 def get_input(prompt="Enter the value: "):
@@ -288,8 +293,9 @@ def get_input(prompt="Enter the value: "):
             print("Invalid Input! Enter a number.")
 
 
-def display_result():
-    pass
+def display_result(conversions):
+    result = perform_conversion(conversions)
+    return print(f"{result}")
 
 
 def main():
