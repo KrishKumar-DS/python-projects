@@ -1,3 +1,6 @@
+BACK_INPUTS = {"0", "b", "back"}
+
+
 def unit_selection():
     print("Available Unit Conversions\n")
 
@@ -13,7 +16,7 @@ def unit_selection():
     while True:
         category = input("Enter the Category you want to select: ").strip()
 
-        if category == "7":
+        if category is None or category == "7":
             print("Exiting...")
             break
 
@@ -269,12 +272,24 @@ def display_conversion_menu(conversions):
 def conversions_selection(conversions):
 
     while True:
-        selection = input("Enter the unit: ").strip()
+        selection = read_input("Enter the conversion number (0 to go back): ")
+
+        if selection is None:
+            return None
 
         if selection in conversions:
             print(f"You select: {conversions[selection]['name']}")
             return selection
+
         print("Invalid Input! Select from the available conversions")
+
+
+def read_input(prompt):
+    try:
+        return input(prompt).strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return None
 
 
 def perform_conversion(conversions):
@@ -283,10 +298,14 @@ def perform_conversion(conversions):
     return value * conversions[selected_conversion]['factor']
 
 
-def get_input(prompt="Enter the value: "):
+def get_input(prompt="Enter the value (or 'b' to go back): "):
 
     while True:
-        unit = input(prompt).strip()
+        unit = read_input(prompt)
+
+        if unit is None or unit.lower() in BACK_INPUTS:
+            return None
+
         try:
             return float(unit)
         except ValueError:
@@ -295,7 +314,10 @@ def get_input(prompt="Enter the value: "):
 
 def display_result(conversions):
     result = perform_conversion(conversions)
-    return print(f"{result}")
+    if result is None:
+        return
+
+    return print(f"{result:g}")
 
 
 def main():
