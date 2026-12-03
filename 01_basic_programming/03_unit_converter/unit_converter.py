@@ -269,33 +269,12 @@ def display_conversion_menu(conversions):
         print(f"{a}. {b['name']}")
 
 
-def conversions_selection(conversions):
-
-    while True:
-        selection = read_input("Enter the conversion number (0 to go back): ")
-
-        if selection is None:
-            return None
-
-        if selection in conversions:
-            print(f"You select: {conversions[selection]['name']}")
-            return selection
-
-        print("Invalid Input! Select from the available conversions")
-
-
 def read_input(prompt):
     try:
         return input(prompt).strip()
     except (EOFError, KeyboardInterrupt):
         print()
         return None
-
-
-def perform_conversion(conversions):
-    selected_conversion = conversions_selection(conversions)
-    value = get_input()
-    return value * conversions[selected_conversion]['factor']
 
 
 def get_input(prompt="Enter the value (or 'b' to go back): "):
@@ -312,10 +291,38 @@ def get_input(prompt="Enter the value (or 'b' to go back): "):
             print("Invalid Input! Enter a number.")
 
 
+def conversions_selection(conversions):
+
+    while True:
+        selection = read_input("Enter the conversion number (0 to go back): ")
+
+        if selection is None:
+            return None
+
+        if selection in conversions:
+            print(f"You selected: {conversions[selection]['name']}")
+            return selection
+
+        print("Invalid Input! Select from the available conversions")
+
+
+def perform_conversion(conversions):
+
+    selected_conversion = conversions_selection(conversions)
+    if selected_conversion is None:
+        return None
+
+    value = get_input()
+    if value is None:
+        return
+
+    return value * conversions[selected_conversion]['factor']
+
+
 def display_result(conversions):
     result = perform_conversion(conversions)
     if result is None:
-        return
+        return print("Try Again!")
 
     return print(f"{result:g}")
 
