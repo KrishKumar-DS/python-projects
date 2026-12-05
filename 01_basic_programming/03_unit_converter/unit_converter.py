@@ -1,22 +1,24 @@
-BACK_INPUTS = {"0", "b", "back"}
+BACK_INPUTS = {"b", "back"}
 
 
 def unit_selection():
-    print("Available Unit Conversions\n")
-
-    print("Categories:\n"
-          "1: Length\n"
-          "2: Mass/Weight\n"
-          "3: Temperature\n"
-          "4: Time\n"
-          "5: Speed\n"
-          "6: Data Storage\n"
-          "7: Exit\n")
 
     while True:
+
+        print("Available Unit Conversions\n")
+
+        print("Categories:\n"
+              "1: Length\n"
+              "2: Mass/Weight\n"
+              "3: Temperature\n"
+              "4: Time\n"
+              "5: Speed\n"
+              "6: Data Storage\n"
+              "7: Exit\n")
+
         category = input("Enter the Category you want to select: ").strip()
 
-        if category is None or category == "7":
+        if category == "7":
             print("Exiting...")
             break
 
@@ -34,7 +36,6 @@ def unit_selection():
             data_storage_conversion()
         else:
             print("Invalid Input! Try Again, Enter the number of category.")
-            continue
 
 
 def length_conversion():
@@ -85,18 +86,18 @@ def mass_conversion():
     conversions = {
         "1": {"name": "Kilograms to Grams",
               "from": "kg",
-              "to": "gm",
+              "to": "g",
               "factor": 1000},
         "2": {"name": "Grams to Kilograms",
-              "from": "gm",
+              "from": "g",
               "to": "kg",
               "factor": 0.001},
         "3": {"name": "Milligrams to Grams",
               "from": "mg",
-              "to": "gm",
+              "to": "g",
               "factor": 0.001},
         "4": {"name": "Grams to Milligrams",
-              "from": "gm",
+              "from": "g",
               "to": "mg",
               "factor": 1000},
         "5": {"name": "Pounds to Kilograms",
@@ -105,7 +106,7 @@ def mass_conversion():
               "factor": 0.45359237},
         "6": {"name": "Ounces to Grams",
               "from": "oz",
-              "to": "gm",
+              "to": "g",
               "factor": 28.349523125},
         "7": {"name": "Tonnes to Kilograms",
               "from": "t",
@@ -269,32 +270,11 @@ def display_conversion_menu(conversions):
         print(f"{a}. {b['name']}")
 
 
-def read_input(prompt):
-    try:
-        return input(prompt).strip()
-    except (EOFError, KeyboardInterrupt):
-        print()
-        return None
-
-
-def get_input(prompt="Enter the value (or 'b' to go back): "):
-
-    while True:
-        unit = read_input(prompt)
-
-        if unit is None or unit.lower() in BACK_INPUTS:
-            return None
-
-        try:
-            return float(unit)
-        except ValueError:
-            print("Invalid Input! Enter a number.")
-
-
 def conversions_selection(conversions):
 
     while True:
-        selection = read_input("Enter the conversion number (0 to go back): ")
+        selection = read_input(
+            "Enter the conversion number ('b' to go back): ")
 
         if selection is None:
             return None
@@ -312,11 +292,39 @@ def perform_conversion(conversions):
     if selected_conversion is None:
         return None
 
-    value = get_input()
-    if value is None:
-        return
+    while True:
+        value = get_input()
+        if value is None:
+            return None
+
+        if str(value).startswith("-"):  # use value < 0
+            print("Invalid Input! Try positive numbers only.")
+            continue
+        break
 
     return value * conversions[selected_conversion]['factor']
+
+
+def read_input(prompt):
+    try:
+        return input(prompt).strip()
+    except (EOFError, KeyboardInterrupt):
+        print()
+        return None
+
+
+def get_input(prompt="Enter the value ('b' to go back): "):
+
+    while True:
+        unit = read_input(prompt)
+
+        if unit is None or unit.lower() in BACK_INPUTS:
+            return None
+
+        try:
+            return float(unit)
+        except ValueError:
+            print("Invalid Input! Enter a number.")
 
 
 def display_result(conversions):
