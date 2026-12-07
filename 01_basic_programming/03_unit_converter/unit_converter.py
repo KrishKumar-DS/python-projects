@@ -286,10 +286,10 @@ def perform_conversion(conversions):
 
     while True:
         value = get_input()
-        if value is None:
+        if value is None or value in BACK_INPUTS:
             return None
 
-        if str(value).startswith("-"):  # use value < 0
+        if str(value).startswith("-"):  # alternative value < 0
             print("Invalid Input! Try positive numbers only.")
             continue
         break
