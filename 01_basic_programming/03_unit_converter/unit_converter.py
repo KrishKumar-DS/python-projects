@@ -226,35 +226,35 @@ def data_storage_conversion():
         "1": {"name": "Bytes to Kilobytes",
               "from": "B",
               "to": "KB",
-              "factor": 0.001},
+              "factor": 1.024},
         "2": {"name": "Kilobytes to Bytes",
               "from": "KB",
               "to": "B",
-              "factor": 1000},
+              "factor": 1024},
         "3": {"name": "Kilobytes to Megabytes",
               "from": "KB",
               "to": "MB",
-              "factor": 0.001},
+              "factor": 1.024},
         "4": {"name": "Megabytes to Kilobytes",
               "from": "MB",
               "to": "KB",
-              "factor": 1000},
+              "factor": 1024},
         "5": {"name": "Megabytes to Gigabytes",
               "from": "MB",
               "to": "GB",
-              "factor": 0.001},
+              "factor": 1.024},
         "6": {"name": "Gigabytes to Megabytes",
               "from": "GB",
               "to": "MB",
-              "factor": 1000},
+              "factor": 1024},
         "7": {"name": "Gigabytes to Terabytes",
               "from": "GB",
               "to": "TB",
-              "factor": 0.001},
+              "factor": 1.024},
         "8": {"name": "Terabytes to Gigabytes",
               "from": "TB",
               "to": "GB",
-              "factor": 1000}
+              "factor": 1024}
     }
 
     print("You selected Data Storage Unit Converter")
@@ -303,7 +303,7 @@ def conversions_selection(conversions):
         selection = read_input(
             "Enter the conversion number ('b' to go back): ")
 
-        if selection is None:
+        if selection is None or selection in BACK_INPUTS:
             return None
 
         if selection in conversions:
@@ -340,4 +340,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (EOFError, KeyboardInterrupt):
+        print("\nExiting....")
