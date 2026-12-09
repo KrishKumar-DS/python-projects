@@ -152,7 +152,7 @@ def temperature_conversion():
     print("You selected Temperature Unit Converter")
 
     display_conversion_menu(conversions)
-    # TODO: NEEDS OFFSET FORMULAS
+    display_result(conversions)
 
 
 def time_conversion():
@@ -225,35 +225,35 @@ def data_storage_conversion():
     conversions = {
         "1": {"name": "Bytes to Kilobytes",
               "from": "B",
-              "to": "KB",
-              "factor": 1.024},
+              "to": "KiB",
+              "factor": 0.0009765625},
         "2": {"name": "Kilobytes to Bytes",
-              "from": "KB",
+              "from": "KiB",
               "to": "B",
               "factor": 1024},
         "3": {"name": "Kilobytes to Megabytes",
-              "from": "KB",
-              "to": "MB",
-              "factor": 1.024},
+              "from": "KiB",
+              "to": "MiB",
+              "factor": 0.0009765625},
         "4": {"name": "Megabytes to Kilobytes",
-              "from": "MB",
-              "to": "KB",
+              "from": "MiB",
+              "to": "KiB",
               "factor": 1024},
         "5": {"name": "Megabytes to Gigabytes",
-              "from": "MB",
-              "to": "GB",
-              "factor": 1.024},
+              "from": "MiB",
+              "to": "GiB",
+              "factor": 0.0009765625},
         "6": {"name": "Gigabytes to Megabytes",
-              "from": "GB",
-              "to": "MB",
+              "from": "GiB",
+              "to": "MiB",
               "factor": 1024},
         "7": {"name": "Gigabytes to Terabytes",
-              "from": "GB",
-              "to": "TB",
-              "factor": 1.024},
+              "from": "GiB",
+              "to": "TiB",
+              "factor": 0.0009765625},
         "8": {"name": "Terabytes to Gigabytes",
-              "from": "TB",
-              "to": "GB",
+              "from": "TiB",
+              "to": "GiB",
               "factor": 1024}
     }
 
@@ -273,7 +273,7 @@ def display_conversion_menu(conversions):
 def display_result(conversions):
     result = perform_conversion(conversions)
     if result is None:
-        return print("Try Again!")
+        return None
 
     return print(f"{result:g}")
 
@@ -286,7 +286,7 @@ def perform_conversion(conversions):
 
     while True:
         value = get_input()
-        if value is None or value in BACK_INPUTS:
+        if value is None or str(value) in BACK_INPUTS:
             return None
 
         if str(value).startswith("-"):  # alternative value < 0
