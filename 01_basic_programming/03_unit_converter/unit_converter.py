@@ -1,3 +1,5 @@
+import math
+
 BACK_INPUTS = {"b", "back"}
 
 
@@ -16,7 +18,11 @@ def unit_selection():
               "6: Data Storage\n"
               "7: Exit\n")
 
-        category = input("Enter the Category you want to select: ").strip()
+        category = read_input("Enter the Category you want to select: ")
+
+        if category is None:
+            print("Exiting...")
+            break
 
         if category == "7":
             print("Exiting...")
@@ -205,35 +211,35 @@ def speed_conversion():
 def data_storage_conversion():
 
     conversions = {
-        "1": {"name": "Bytes to Kilobytes",
+        "1": {"name": "Bytes to Kibibytes",
               "from": "B",
               "to": "KiB",
               "factor": 0.0009765625},
-        "2": {"name": "Kilobytes to Bytes",
+        "2": {"name": "Kibibytes to Bytes",
               "from": "KiB",
               "to": "B",
               "factor": 1024},
-        "3": {"name": "Kilobytes to Megabytes",
+        "3": {"name": "Kibibytes to Mebibytes",
               "from": "KiB",
               "to": "MiB",
               "factor": 0.0009765625},
-        "4": {"name": "Megabytes to Kilobytes",
+        "4": {"name": "Mebibytes to Kibibytes",
               "from": "MiB",
               "to": "KiB",
               "factor": 1024},
-        "5": {"name": "Megabytes to Gigabytes",
+        "5": {"name": "Mebibytes to Gibibytes",
               "from": "MiB",
               "to": "GiB",
               "factor": 0.0009765625},
-        "6": {"name": "Gigabytes to Megabytes",
+        "6": {"name": "Gibibytes to Mebibytes",
               "from": "GiB",
               "to": "MiB",
               "factor": 1024},
-        "7": {"name": "Gigabytes to Terabytes",
+        "7": {"name": "Gibibytes to Tebibytes",
               "from": "GiB",
               "to": "TiB",
               "factor": 0.0009765625},
-        "8": {"name": "Terabytes to Gigabytes",
+        "8": {"name": "Tebibytes to Gibibytes",
               "from": "TiB",
               "to": "GiB",
               "factor": 1024}
@@ -255,12 +261,21 @@ def display_conversion_menu(conversions):
 def perform_conversion(conversions):
 
     selected_conversion = conversions_selection(conversions)
+
     if selected_conversion is None:
         return None
 
-    value = get_input()
-    if value is None:
-        return None
+    while True:
+        value = get_input()
+
+        if value is None:
+            return None
+
+        if value < 0:
+            print("Invalid Input! Enter positive values only.")
+            continue
+
+        break
 
     result = value * conversions[selected_conversion]["factor"]
 
@@ -273,50 +288,39 @@ def perform_conversion(conversions):
 
 def calculate_temperature(value, selection):
 
+    # Validate absolute zero
+    if selection in ("1", "3") and value < -273.15:
+        print("Invalid Input! Below absolute zero.")
+        return None
+
+    elif selection in ("2", "5") and value < -459.67:
+        print("Invalid Input! Below absolute zero.")
+        return None
+
+    elif selection in ("4", "6") and value < 0:
+        print("Invalid Input! Kelvin cannot be below zero.")
+        return None
+
     if selection == "1":
-        # Celsius to Fahrenheit
         result = (value * 9/5) + 32
 
     elif selection == "2":
-        # Fahrenheit to Celsius
         result = (value - 32) * 5/9
+
     elif selection == "3":
-        # Celsius to Kelvin
         result = value + 273.15
 
     elif selection == "4":
-        # Kelvin to Celsius
         result = value - 273.15
 
     elif selection == "5":
-        # Fahrenheit to Kelvin
         result = (value - 32) * 5/9 + 273.15
 
     elif selection == "6":
-        # Kelvin to Fahrenheit
         result = (value - 273.15) * 9/5 + 32
+
     else:
-        print("Invalid Temperature converison.")
-        return None
-
-    return result
-
-
-def perform_temperature_conversion(conversions):
-
-    selected_conversion = conversions_selection(conversions)
-
-    if selected_conversion is None:
-        return None
-
-    value = get_input()
-
-    if value is None:
-        return None
-
-    result = calculate_temperature(value, selected_conversion)
-
-    if result is None:
+        print("Invalid Temperature Conversion.")
         return None
 
     return result
@@ -328,7 +332,7 @@ def conversions_selection(conversions):
         selection = read_input(
             "Enter the conversion number ('b' to go back): ")
 
-        if selection is None or selection in BACK_INPUTS:
+        if selection is None or selection.lower() in BACK_INPUTS:
             return None
 
         if selection in conversions:
@@ -347,7 +351,14 @@ def get_input(prompt="Enter the value ('b' to go back): "):
             return None
 
         try:
-            return float(unit)
+            value = float(unit)
+
+            if not math.isfinite(value):
+                print("Invalid Input! Enter a finite number.")
+                continue
+
+            return value
+
         except ValueError:
             print("Invalid Input! Enter a number.")
 
