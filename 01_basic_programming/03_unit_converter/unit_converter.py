@@ -123,36 +123,18 @@ def mass_conversion():
 def temperature_conversion():
 
     conversions = {
-        "1": {"name": "Celsius to Fahrenheit",
-              "from": "°C",
-              "to": "°F",
-              "factor": None},
-        "2": {"name": "Fahrenheit to Celsius",
-              "from": "°F",
-              "to": "°C",
-              "factor": None},
-        "3": {"name": "Celsius to Kelvin",
-              "from": "°C",
-              "to": "K",
-              "factor": None},
-        "4": {"name": "Kelvin to Celsius",
-              "from": "K",
-              "to": "°C",
-              "factor": None},
-        "5": {"name": "Fahrenheit to Kelvin",
-              "from": "°F",
-              "to": "K",
-              "factor": None},
-        "6": {"name": "Kelvin to Fahrenheit",
-              "from": "K",
-              "to": "°F",
-              "factor": None}
+        "1": {"name": "Celsius to Fahrenheit", "from": "°C", "to": "°F"},
+        "2": {"name": "Fahrenheit to Celsius", "from": "°F", "to": "°C"},
+        "3": {"name": "Celsius to Kelvin", "from": "°C", "to": "K"},
+        "4": {"name": "Kelvin to Celsius", "from": "K", "to": "°C"},
+        "5": {"name": "Fahrenheit to Kelvin", "from": "°F", "to": "K"},
+        "6": {"name": "Kelvin to Fahrenheit", "from": "K", "to": "°F"}
     }
 
     print("You selected Temperature Unit Converter")
 
     display_conversion_menu(conversions)
-    display_result(conversions)
+    display_temperature_result(conversions)
 
 
 def time_conversion():
@@ -270,31 +252,74 @@ def display_conversion_menu(conversions):
         print(f"{a}. {b['name']}")
 
 
-def display_result(conversions):
-    result = perform_conversion(conversions)
-    if result is None:
-        return None
-
-    return print(f"{result:g}")
-
-
 def perform_conversion(conversions):
 
     selected_conversion = conversions_selection(conversions)
     if selected_conversion is None:
         return None
 
-    while True:
-        value = get_input()
-        if value is None or str(value) in BACK_INPUTS:
-            return None
+    value = get_input()
+    if value is None:
+        return None
 
-        if str(value).startswith("-"):  # alternative value < 0
-            print("Invalid Input! Try positive numbers only.")
-            continue
-        break
+    result = value * conversions[selected_conversion]["factor"]
 
-    return value * conversions[selected_conversion]['factor']
+    return {
+        "value": value,
+        "result": result,
+        "conversion": conversions[selected_conversion]
+    }
+
+
+def calculate_temperature(value, selection):
+
+    if selection == "1":
+        # Celsius to Fahrenheit
+        result = (value * 9/5) + 32
+
+    elif selection == "2":
+        # Fahrenheit to Celsius
+        result = (value - 32) * 5/9
+    elif selection == "3":
+        # Celsius to Kelvin
+        result = value + 273.15
+
+    elif selection == "4":
+        # Kelvin to Celsius
+        result = value - 273.15
+
+    elif selection == "5":
+        # Fahrenheit to Kelvin
+        result = (value - 32) * 5/9 + 273.15
+
+    elif selection == "6":
+        # Kelvin to Fahrenheit
+        result = (value - 273.15) * 9/5 + 32
+    else:
+        print("Invalid Temperature converison.")
+        return None
+
+    return result
+
+
+def perform_temperature_conversion(conversions):
+
+    selected_conversion = conversions_selection(conversions)
+
+    if selected_conversion is None:
+        return None
+
+    value = get_input()
+
+    if value is None:
+        return None
+
+    result = calculate_temperature(value, selected_conversion)
+
+    if result is None:
+        return None
+
+    return result
 
 
 def conversions_selection(conversions):
@@ -333,6 +358,48 @@ def read_input(prompt):
     except (EOFError, KeyboardInterrupt):
         print()
         return None
+
+
+def display_temperature_result(conversions):
+
+    selected_conversion = conversions_selection(conversions)
+
+    if selected_conversion is None:
+        return None
+
+    value = get_input()
+
+    if value is None:
+        return None
+
+    result = calculate_temperature(value, selected_conversion)
+
+    if result is None:
+        return None
+
+    conversion = conversions[selected_conversion]
+
+    print(f"{value:g} {conversion['from']} = "
+          f"{result:.2f} {conversion['to']}")
+
+    return result
+
+
+def display_result(conversions):
+
+    data = perform_conversion(conversions)
+
+    if data is None:
+        return None
+
+    value = data["value"]
+    result = data["result"]
+    conversion = data["conversion"]
+
+    print(f"{value:g} {conversion['from']} = "
+          f"{result:g} {conversion['to']}")
+
+    return result
 
 
 def main():
