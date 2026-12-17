@@ -90,8 +90,12 @@ def stud_subjects():
         while True:
             subject = input(f"Enter student {i+1} name: ")
 
-            if not subject.replace(" ", ""):
+            if not subject.replace(" ", "").isalpha():
                 print("Invalid subject name.")
+                continue
+
+            if subject in subjects:
+                print("subject already exists.")
                 continue
 
             subjects[subject] = None
@@ -112,6 +116,10 @@ def stud_subjects():
             else:
                 subjects[subject] = marks
                 break
+
+    total_marks = sum(subjects.values())
+
+    return subjects, total_marks
 
 
 def stud_marks():
