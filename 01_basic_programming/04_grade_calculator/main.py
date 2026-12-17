@@ -25,6 +25,7 @@
 
 def stud_detail():
 
+    # Student Name
     while True:
         name = input("Enter the name of student: ")
         if not name.replace(" ", "").isalpha():
@@ -34,11 +35,12 @@ def stud_detail():
         else:
             break
 
+    # Student Roll No.
     while True:
         try:
             roll = int(input("Enter the roll no.: "))
             if roll <= 0:
-                print("Invalid Roll No.")
+                print("Invalid Roll No., it can't be 0 or negative.")
                 continue
 
         except ValueError:
@@ -47,22 +49,16 @@ def stud_detail():
         else:
             break
 
+    return name, roll
+
+
+def stud_subjects():
+
+    subjects = {}
+
+    # maximum marks for each subject
     while True:
         try:
-            subject_num = int(input("Enter number of subject: "))
-            if subject_num <= 0:
-                print("Invalid subject Number.")
-                continue
-
-        except ValueError:
-            print("Invalid Subject Number")
-
-        else:
-            break
-
-    while True:
-        try:
-            # maximum marks for each subject
             max_marks = int(input("Enter the maximum marks: "))
             if max_marks <= 0:
                 print(
@@ -75,11 +71,47 @@ def stud_detail():
         else:
             break
 
-    return name, roll, subject_num, max_marks
+    # Number of subjects
+    while True:
+        try:
+            subject_num = int(input("Enter number of subject: "))
+            if subject_num <= 0:
+                print("Invalid subject Number, subject can't be 0")
+                continue
 
+        except ValueError:
+            print("Invalid Subject Number")
 
-def stud_subjects():
-    pass
+        else:
+            break
+
+    # Collect subject names
+    for i in range(subject_num):
+        while True:
+            subject = input(f"Enter student {i+1} name: ")
+
+            if not subject.replace(" ", ""):
+                print("Invalid subject name.")
+                continue
+
+            subjects[subject] = None
+            break
+
+    # Collect Subject marks
+    for subject in subjects:
+        while True:
+            try:
+                marks = int(input(f"Enter marks for {subject}: "))
+                if marks < 0 or marks > max_marks:
+                    print("Invalid marks.")
+                    continue
+
+            except ValueError:
+                print("Enter a valid number.")
+
+            else:
+                subjects[subject] = marks
+                break
 
 
 def stud_marks():
@@ -99,7 +131,9 @@ def display():
 
 
 def main():
-    pass
+    name, roll = stud_detail()
+
+    print(f"Name: {name} \nRoll No.{roll}")
 
 
 if __name__ == "__main__":
