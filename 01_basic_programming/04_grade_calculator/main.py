@@ -117,16 +117,18 @@ def stud_subjects():
                 subjects[subject] = marks
                 break
 
+    return subjects, subject_num
+
+
+def stud_marks(subjects, stud_num):
+
     total_marks = sum(subjects.values())
+    average_marks = total_marks / stud_num
 
-    return subjects, total_marks
-
-
-def stud_marks():
-    pass
+    return total_marks, average_marks
 
 
-def percentage():
+def percentage(total, max_marks):
     pass
 
 
@@ -142,6 +144,12 @@ def main():
     name, roll = stud_detail()
 
     print(f"Name: {name} \nRoll No.{roll}")
+
+    subject, stud_num = stud_subjects()
+    total, average = stud_marks(subject, stud_num)
+
+    print(f"Total marks: {total}")
+    print(f"Average marks: {average}")
 
 
 if __name__ == "__main__":
