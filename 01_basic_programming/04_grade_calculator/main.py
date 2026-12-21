@@ -38,7 +38,7 @@ def stud_detail():
     # Student Roll No.
     while True:
         try:
-            roll = int(input("Enter the roll no.: "))
+            roll = int(input("Enter the roll no.: ").strip())
             if roll <= 0:
                 print("Invalid Roll No., it can't be 0 or negative.")
                 continue
@@ -59,7 +59,7 @@ def stud_subjects():
     # maximum marks for each subject
     while True:
         try:
-            max_marks = int(input("Enter the maximum marks: "))
+            max_marks = int(input("Enter the maximum marks: ").strip())
             if max_marks <= 0:
                 print(
                     "Invalid maximum marks, maximum marks can't be 0 or negative values.")
@@ -120,16 +120,16 @@ def stud_subjects():
     return subjects, subject_num
 
 
-def stud_marks(subjects, stud_num):
+def stud_marks(subjects):
 
     total_marks = sum(subjects.values())
-    average_marks = total_marks / stud_num
-
-    return total_marks, average_marks
+    return total_marks
 
 
-def percentage(total, max_marks):
-    pass
+def percentage(max_marks, subjects):
+
+    subject, subject_num = stud_subjects()
+    total = stud_marks(subjects)
 
 
 def grade():
@@ -144,12 +144,6 @@ def main():
     name, roll = stud_detail()
 
     print(f"Name: {name} \nRoll No.{roll}")
-
-    subject, stud_num = stud_subjects()
-    total, average = stud_marks(subject, stud_num)
-
-    print(f"Total marks: {total}")
-    print(f"Average marks: {average}")
 
 
 if __name__ == "__main__":
